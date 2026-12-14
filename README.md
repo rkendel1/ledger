@@ -43,8 +43,14 @@ npm start                # run the production build
 | Activity | Review queue, proposals and decisions, audit trail |
 | Settings | Organization, members and roles, integrity check, notifications |
 
-Charts come from [Stack UI](https://github.com/rkendel1/stack-ui) 0.9.0 (npm)
-(checked by `tests/vendor.test.ts`).
+Charts come from [Stack UI](https://github.com/rkendel1/stack-ui) 0.12.0 (npm).
+
+## Public demo
+
+`.env.production` sets `VITE_DEMO=true`, so a production build has no sign-in screen: each visitor gets a
+throwaway account and a sample company of their own ([src/demo.tsx](src/demo.tsx)). `npm run dev` is
+unaffected. Remove that line to build the app with sign-in. Sign-up stays open and demo companies are
+not cleaned up.
 
 ## Documents
 
@@ -61,6 +67,5 @@ load test, recovery test or real-world trial has been done.
 
 Ledger runs on a FeltKit server and on AppBoundry with its organizations. The platform gaps Ledger
 found (organizations in artifacts, jobs, files, agent tasks, approvals) were fixed in FeltKit and
-AppBoundry, not worked around here. AppBoundry 1.12.0 and Stack UI 0.9.0 are published and used from
-npm. The FeltKit changes are in rkendel1/feltkit#114, which is not merged; FeltKit 0.3.26 on npm does
-not contain them, so Ledger installs a build of that branch (`vendor/feltkit`, [MIGRATION.md](MIGRATION.md)).
+AppBoundry, not worked around here. FeltKit 0.6.6, AppBoundry 1.17.0 and Stack UI 0.12.0 are used from
+npm ([MIGRATION.md](MIGRATION.md)). FeltKit requires Node 26 or later.

@@ -11,7 +11,11 @@ what Ledger changed in response, and what an operator of an existing Ledger inst
 | AppBoundry | Refused `ledger.app` (identity.tenancy), or ran it with organizations closed | `@appport/appboundry` 1.12.0 from npm (dev dependency; `npm run test:appboundry`) |
 | Stack UI | Vendored 0.9.0 (`vendor/stack-ui`) | `@stack-ui/*` 0.9.0 from npm (identical files) |
 
-When FeltKit publishes these changes: set `@feltdb/feltkit` to that version in `package.json`, delete
+**Update (2026-12-14).** #114 is merged, and Ledger now installs FeltKit 0.6.6 (FeltDB 0.27.0), AppBoundry
+1.17.0 and Stack UI 0.12.0 from npm. `vendor/feltkit` and `tests/vendor.test.ts` are gone. FeltKit 0.6.6
+requires Node 26 or later. The table above records the earlier move.
+
+The steps that were followed: set `@feltdb/feltkit` to that version in `package.json`, delete
 `vendor/feltkit` and `tests/vendor.test.ts`, run `npm install`, `npm test`, `npm run test:artifact`, `npm run test:appboundry`.
 
 ## What Ledger changed

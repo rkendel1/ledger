@@ -13,6 +13,9 @@ published (`@appport/appboundry` 1.12.0); Stack UI 0.9.0 is published. FeltKit's
 organization setup, artifact build). Ledger installs a build of #114 (`vendor/feltkit`). See
 [What is left](#what-is-left).
 
+**Update (2026-12-14).** #114 is merged. Ledger installs FeltKit 0.6.6, AppBoundry 1.17.0 and Stack UI
+0.12.0 from npm; the vendored build is gone. The 2026-11-12 status above is kept as written.
+
 ## Platform capability inventory
 
 Inspected in the published packages (`node_modules/@feltdb/feltkit/dist`, `@appport/*`), the
@@ -106,13 +109,10 @@ Still open, and why:
 
 ## What is left
 
+The dependency blocker (releasing rkendel1/feltkit#114) was closed on 2026-12-14. The items below were not
+re-checked against the newer releases.
+
 Re-checked 2026-11-12 against FeltKit 0.3.26 (npm and #114), AppBoundry 1.12.0, AppPort Services 0.16.3.
-
-**Blocking a clean dependency set**
-
-1. **Merge and release rkendel1/feltkit#114** (FeltKit owner). It is up to date with main (0.3.26) and its
-   suite shows no failure that main does not also have here. Then Ledger switches `@feltdb/feltkit` to
-   that version and deletes `vendor/feltkit` and `tests/vendor.test.ts` (MIGRATION.md).
 
 **Platform, still open (Ledger workaround stays until fixed)**
 

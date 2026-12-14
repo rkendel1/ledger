@@ -3,6 +3,7 @@
  */
 import { useMemo, type ReactNode } from "react";
 import { AcceptInvitation, AuthNotices, CreateTenant, SignIn, TenantSwitcher, useAuth, useAuthRedirect, useTenant } from "@feltdb/feltkit/react";
+import { DEMO, DemoGate } from "./demo";
 import { api, CurrencyContext, Loading, PermissionsContext, Toasts, useQuery, useRoute } from "./lib";
 import { Setup } from "./pages/Setup";
 import { Overview } from "./pages/Overview";
@@ -34,6 +35,10 @@ function Icon({ d }: { d: string }) {
 }
 
 export function App() {
+  return DEMO ? <DemoGate><Workspace /></DemoGate> : <Workspace />;
+}
+
+function Workspace() {
   const auth = useAuth();
   const tenant = useTenant();
   const { redirect } = useAuthRedirect();
@@ -79,10 +84,10 @@ function Books() {
                 <a key={id} href={`#/${id}`} className={section === id ? "on" : ""} aria-current={section === id ? "page" : undefined}><Icon d={d} /><span>{label}</span></a>
               ))}
             </nav>
-            <div className="who">{me.id} · <span className="role">{me.tenant?.role}</span></div>
+            <div className="who">{DEMO ? "Demo visitor" : me.id} · <span className="role">{me.tenant?.role}</span></div>
           </aside>
           <main>
-            <AuthNotices />
+            {DEMO ? <p className="muted">Demo with sample data, private to this browser. Do not enter real information.</p> : <AuthNotices />}
             {page[section ?? "overview"] ?? <Overview />}
           </main>
         </div>
